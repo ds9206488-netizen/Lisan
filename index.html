@@ -260,59 +260,34 @@ footer {
 </section>
 
 <!-- ENGLISH -->
+
+<!-- ENGLISH ACADEMY -->
 <section id="english" class="page">
   <div class="panel">
-    <h2>🇬🇧 English Learning</h2>
-    <p class="muted">ابدأ ببناء مفرداتك الإنجليزية.</p>
+    <p class="highlight">LISAN ENGLISH ACADEMY</p>
+    <h2>🇬🇧 أكاديمية الإنجليزية</h2>
+    <p class="muted">تعلم الإنجليزية من الصفر حتى الإتقان، بشرح عربي وأمثلة إنجليزية.</p>
   </div>
+
   <div class="panel">
-    <h3>Vocabulary – المفردات</h3>
-    <div class="lesson">
-      <div class="word">Knowledge</div>
-      <p>المعرفة</p>
-      <small class="muted">Knowledge is power.</small>
-    </div>
-    <div class="lesson">
-      <div class="word">Improve</div>
-      <p>يطوّر / يحسّن</p>
-      <small class="muted">I want to improve my English.</small>
-    </div>
-    <div class="lesson">
-      <div class="word">Achieve</div>
-      <p>يحقق / ينجز</p>
-      <small class="muted">You can achieve your goals.</small>
-    </div>
-    <div class="lesson">
-      <div class="word">Curious</div>
-      <p>فضولي</p>
-      <small class="muted">She is curious about history.</small>
-    </div>
-    <div class="lesson">
-      <div class="word">Although</div>
-      <p>على الرغم من</p>
-      <small class="muted">Although it was difficult, I tried.</small>
-    </div>
+    <h3>اختر مستواك</h3>
+    <div class="grid" id="levelButtons"></div>
   </div>
+
   <div class="panel">
-    <h3>Grammar – القواعد</h3>
-    <div class="lesson">
-      <div class="word">Present Simple</div>
-      <p>نستخدم المضارع البسيط للعادات والحقائق.</p>
-      <p>I study English every day.</p>
-    </div>
-    <div class="lesson">
-      <div class="word">Past Simple</div>
-      <p>نستخدم الماضي البسيط للأحداث الماضية.</p>
-      <p>I studied yesterday.</p>
-    </div>
-    <div class="lesson">
-      <div class="word">Future Simple</div>
-      <p>نستخدمه للحديث عن المستقبل.</p>
-      <p>I will learn tomorrow.</p>
-    </div>
+    <div id="levelTitle"></div>
+    <div id="englishLessons"></div>
+  </div>
+
+  <div class="panel">
+    <h3>🧠 اختبار المستوى</h3>
+    <div id="englishQuestion"></div>
+    <div id="englishAnswers"></div>
+    <div class="result" id="englishFeedback">اختر مستوى ثم ابدأ الاختبار.</div>
+    <button class="action full" onclick="nextEnglishQuestion()">السؤال التالي</button>
   </div>
 </section>
-
+  
 <!-- ARABIC -->
 <section id="arabic" class="page">
   <div class="panel">
