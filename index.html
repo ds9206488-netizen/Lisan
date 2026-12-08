@@ -582,7 +582,299 @@ function resetProgress() {
   updateStats();
 }
 
-showQuestion();
+showQuestion(
+const academy = {
+ A1: {
+  name:"Beginner – مبتدئ",
+  description:"تعلم أساسيات اللغة الإنجليزية من الصفر.",
+  lessons:[
+   {
+    title:"Lesson 1: Verb To Be",
+    explanation:"نستخدم فعل To Be للتعريف بالنفس ووصف الأشخاص والأشياء.",
+    examples:[
+     "I am a student. = أنا طالبة.",
+     "She is happy. = هي سعيدة.",
+     "They are friends. = هم أصدقاء."
+    ],
+    rule:"I am / He-She-It is / You-We-They are"
+   },
+   {
+    title:"Lesson 2: Personal Pronouns",
+    explanation:"الضمائر الشخصية تحل محل الأسماء لتجنب تكرارها.",
+    examples:[
+     "I = أنا",
+     "You = أنت",
+     "He = هو",
+     "She = هي",
+     "We = نحن",
+     "They = هم"
+    ],
+    rule:"نستخدم الضمير قبل الفعل غالباً."
+   }
+  ],
+  questions:[
+   {q:"She ___ a teacher.",a:["am","is","are"],c:1},
+   {q:"ما معنى They؟",a:["نحن","هم","أنا"],c:1}
+  ]
+ },
+ A2: {
+  name:"Elementary – ابتدائي",
+  description:"تطوير الجمل والتحدث عن الحياة اليومية.",
+  lessons:[
+   {
+    title:"Lesson 1: Present Simple",
+    explanation:"نستخدم المضارع البسيط للتعبير عن العادات والحقائق.",
+    examples:[
+     "I study every day. = أدرس كل يوم.",
+     "She works at school. = تعمل في المدرسة.",
+     "He likes reading. = يحب القراءة."
+    ],
+    rule:"مع He / She / It نضيف غالباً s إلى الفعل."
+   },
+   {
+    title:"Lesson 2: Past Simple",
+    explanation:"نستخدم الماضي البسيط للحديث عن أحداث انتهت في الماضي.",
+    examples:[
+     "I visited my friend. = زرت صديقي.",
+     "She watched a movie. = شاهدت فيلماً.",
+     "They went home. = ذهبوا إلى المنزل."
+    ],
+    rule:"الأفعال المنتظمة تأخذ ed، وغير المنتظمة لها أشكال خاصة."
+   }
+  ],
+  questions:[
+   {q:"She ___ English every day.",a:["study","studies","studying"],c:1},
+   {q:"ما الماضي من Go؟",a:["Goed","Going","Went"],c:2}
+  ]
+ },
+ B1: {
+  name:"Intermediate – متوسط",
+  description:"التعبير عن الأفكار والتجارب بثقة أكبر.",
+  lessons:[
+   {
+    title:"Lesson 1: Present Perfect",
+    explanation:"نستخدم المضارع التام للحديث عن تجربة أو حدث له صلة بالحاضر.",
+    examples:[
+     "I have finished my homework. = أنهيت واجبي.",
+     "She has visited London. = سبق لها زيارة لندن."
+    ],
+    rule:"Have / Has + Past Participle"
+   },
+   {
+    title:"Lesson 2: First Conditional",
+    explanation:"نستخدم الشرط الأول للتعبير عن احتمال حقيقي في المستقبل.",
+    examples:[
+     "If I study, I will pass. = إذا درست فسأنجح.",
+     "If it rains, we will stay home. = إذا أمطرت فسنظل في المنزل."
+    ],
+    rule:"If + Present Simple, Will + Verb"
+   }
+  ],
+  questions:[
+   {q:"I ___ finished my work.",a:["has","have","having"],c:1},
+   {q:"If it rains, I ___ stay home.",a:["will","would","am"],c:0}
+  ]
+ },
+ B2: {
+  name:"Upper Intermediate – فوق المتوسط",
+  description:"فهم النصوص المعقدة والتعبير عن الرأي.",
+  lessons:[
+   {
+    title:"Lesson 1: Passive Voice",
+    explanation:"نستخدم المبني للمجهول عندما نهتم بالفعل أو بنتيجته أكثر من الفاعل.",
+    examples:[
+     "The book was written by her. = كُتب الكتاب بواسطتها.",
+     "English is spoken worldwide. = تُتحدث الإنجليزية في أنحاء العالم."
+    ],
+    rule:"Object + Be + Past Participle"
+   },
+   {
+    title:"Lesson 2: Second Conditional",
+    explanation:"نستخدم الشرط الثاني للحديث عن مواقف افتراضية أو غير واقعية حالياً.",
+    examples:[
+     "If I were rich, I would travel. = لو كنت غنياً لسافرت.",
+     "If I had time, I would read. = لو كان لدي وقت لقرأت."
+    ],
+    rule:"If + Past Simple, Would + Verb"
+   }
+  ],
+  questions:[
+   {q:"The book ___ written yesterday.",a:["was","is","were"],c:0},
+   {q:"If I had money, I ___ travel.",a:["will","would","am"],c:1}
+  ]
+ },
+ C1: {
+  name:"Advanced – متقدم",
+  description:"التعبير الأكاديمي وفهم اللغة المتقدمة.",
+  lessons:[
+   {
+    title:"Lesson 1: Inversion",
+    explanation:"يُستخدم القلب في الإنجليزية لإضافة التأكيد، خصوصاً في الأساليب الرسمية.",
+    examples:[
+     "Never have I seen such beauty. = لم أرَ مثل هذا الجمال قط.",
+     "Rarely does he complain. = نادراً ما يشتكي."
+    ],
+    rule:"Negative expression + Auxiliary + Subject + Verb"
+   },
+   {
+    title:"Lesson 2: Advanced Linking",
+    explanation:"تساعد أدوات الربط على بناء نص مترابط ومنطقي.",
+    examples:[
+     "Nevertheless = ومع ذلك",
+     "Furthermore = علاوة على ذلك",
+     "Consequently = ونتيجة لذلك"
+    ],
+    rule:"استخدم أدوات الربط لتوضيح العلاقة بين الأفكار."
+   }
+  ],
+  questions:[
+   {q:"___ have I seen such a view.",a:["Never","Always","Usually"],c:0},
+   {q:"Furthermore means:",a:["على الرغم","علاوة على ذلك","لذلك"],c:1}
+  ]
+ },
+ C2: {
+  name:"Proficiency – إتقان",
+  description:"استخدام الإنجليزية بدقة ومرونة في السياقات المعقدة.",
+  lessons:[
+   {
+    title:"Lesson 1: Nuance and Meaning",
+    explanation:"تختلف بعض الكلمات في الدلالة الدقيقة رغم تقارب معانيها.",
+    examples:[
+     "Resilient = قادر على التعافي ومواجهة الصعوبات.",
+     "Meticulous = شديد الدقة والاهتمام بالتفاصيل.",
+     "Ambiguous = قابل لأكثر من تفسير."
+    ],
+    rule:"اختر المفردة وفق السياق والمعنى المقصود."
+   },
+   {
+    title:"Lesson 2: Advanced Expressions",
+    explanation:"التعبيرات الاصطلاحية تمنح اللغة طابعاً طبيعياً ودقيقاً.",
+    examples:[
+     "A double-edged sword = سلاح ذو حدين.",
+     "To shed light on = يسلط الضوء على.",
+     "Take something for granted = يعتبر شيئاً أمراً مسلماً به."
+    ],
+    rule:"افهم التعبير في سياقه، ولا تترجم كلماته حرفياً."
+   }
+  ],
+  questions:[
+   {q:"Meticulous means:",a:["شديد الدقة","غامض","سريع الغضب"],c:0},
+   {q:"To shed light on means:",a:["يخفي","يسلط الضوء على","ينسى"],c:1}
+  ]
+ }
+};
+
+let selectedLevel = "A1";
+let englishQuestionIndex = 0;
+let englishAnswered = false;
+
+function showEnglishLevel(level) {
+ selectedLevel = level;
+ englishQuestionIndex = 0;
+ englishAnswered = false;
+
+ const buttons = document.getElementById("levelButtons");
+ buttons.innerHTML = "";
+
+ Object.keys(academy).forEach(key => {
+  const button = document.createElement("button");
+  button.className = "action";
+  button.textContent = key;
+  button.style.opacity = key === level ? "1" : ".55";
+  button.onclick = () => showEnglishLevel(key);
+  buttons.appendChild(button);
+ });
+
+ const data = academy[level];
+
+ document.getElementById("levelTitle").innerHTML =
+  "<h2>"+level+" – "+data.name+"</h2><p class='muted'>"+data.description+"</p>";
+
+ const lessons = document.getElementById("englishLessons");
+ lessons.innerHTML = "";
+
+ data.lessons.forEach((lesson,index) => {
+  const box = document.createElement("div");
+  box.className = "lesson";
+
+  const title = document.createElement("h3");
+  title.textContent = lesson.title;
+
+  const explanation = document.createElement("p");
+  explanation.textContent = lesson.explanation;
+
+  const rule = document.createElement("div");
+  rule.className = "result";
+  rule.textContent = "القاعدة: "+lesson.rule;
+
+  const examples = document.createElement("div");
+  lesson.examples.forEach(example => {
+   const p = document.createElement("p");
+   p.textContent = "• "+example;
+   examples.appendChild(p);
+  });
+
+  box.append(title,explanation,rule,examples);
+  lessons.appendChild(box);
+ });
+
+ showEnglishQuiz();
+}
+
+function showEnglishQuiz() {
+ const questions = academy[selectedLevel].questions;
+ const q = questions[englishQuestionIndex];
+
+ englishAnswered = false;
+
+ document.getElementById("englishQuestion").textContent =
+  "السؤال "+(englishQuestionIndex+1)+": "+q.q;
+
+ const area = document.getElementById("englishAnswers");
+ area.innerHTML = "";
+
+ q.a.forEach((answer,index) => {
+  const button = document.createElement("button");
+  button.className = "option";
+  button.textContent = answer;
+  button.onclick = () => checkEnglishAnswer(index);
+  area.appendChild(button);
+ });
+
+ document.getElementById("englishFeedback").textContent =
+  "اختر الإجابة الصحيحة.";
+}
+
+function checkEnglishAnswer(index) {
+ if(englishAnswered) return;
+ englishAnswered = true;
+
+ const q = academy[selectedLevel].questions[englishQuestionIndex];
+
+ if(index === q.c) {
+  points++;
+  completed++;
+  localStorage.setItem("lisanPoints",points);
+  localStorage.setItem("lisanCompleted",completed);
+  document.getElementById("englishFeedback").textContent =
+   "إجابة صحيحة! أحسنت 🎉 حصلت على نقطة.";
+ } else {
+  document.getElementById("englishFeedback").textContent =
+   "إجابة غير صحيحة. راجع الدرس وحاول مجدداً.";
+ }
+
+ updateStats();
+}
+
+function nextEnglishQuestion() {
+ const questions = academy[selectedLevel].questions;
+ englishQuestionIndex =
+  (englishQuestionIndex+1)%questions.length;
+ showEnglishQuiz();
+}
+
+showEnglishLevel("A1");
+);
 updateStats();
 </script>
 
