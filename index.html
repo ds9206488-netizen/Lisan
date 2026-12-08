@@ -4,145 +4,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172b45">
-<title>LISAN | تعلم اللغات</title>
+<meta name="theme-color" content="#100d1c">
+<title>LISAN | Language Learning</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg:#100d1c;
+  --panel:#1c172b;
+  --panel2:#251d38;
+  --purple:#a879f5;
+  --light:#d7baff;
+  --white:#f7f3ff;
+  --muted:#aaa0bd;
+  --border:#382d4c;
 }
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #172b45;
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
 }
-
 header {
-  background: #172b45;
-  color: white;
-  padding: 25px 18px;
-  text-align: center;
+  padding:20px;
+  background:linear-gradient(135deg,#211333,#100d1c);
+  border-bottom:1px solid var(--border);
 }
-
-header h1 {
-  font-size: 38px;
-  margin: 5px;
-  letter-spacing: 3px;
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-
-header p {
-  color: #d5e0ed;
+.logo {
+  color:var(--light);
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:3px;
 }
-
+.tag {
+  color:var(--muted);
+  font-size:11px;
+}
+.hero {
+  padding:28px 0 12px;
+}
+.hero h1 {
+  font-size:27px;
+  line-height:1.5;
+  margin:5px 0;
+}
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+}
+.highlight {color:var(--light)}
 nav {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 14px 5px;
-  background: white;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px;
+  background:#171224;
+  position:sticky;
+  top:0;
+  z-index:5;
 }
-
 nav button {
-  border: 0;
-  background: #e9edf4;
-  color: #172b45;
-  padding: 11px 15px;
-  border-radius: 20px;
-  font-weight: bold;
+  white-space:nowrap;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--white);
+  padding:11px 14px;
+  border-radius:10px;
 }
-
+nav button.active {
+  background:var(--purple);
+  color:#160d24;
+  border-color:var(--purple);
+}
 main {
-  max-width: 750px;
-  margin: auto;
-  padding: 18px;
+  max-width:850px;
+  margin:auto;
+  padding:17px;
 }
-
-.welcome {
-  background: #dce7f4;
-  border-radius: 18px;
-  padding: 25px;
-  text-align: center;
-  margin-bottom: 20px;
+.page {display:none}
+.page.active {display:block}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:17px;
+  margin-bottom:16px;
 }
-
-h2 {
-  color: #172b45;
-}
-
+h2 {font-size:21px}
+h3 {font-size:17px}
+p {line-height:1.8}
+.muted {color:var(--muted)}
 .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
-
 .card {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 3px 12px #0000000b;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:15px;
 }
-
-.card span {
-  font-size: 30px;
+.card .emoji {font-size:27px}
+.card h3 {margin:10px 0 5px}
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
 }
-
-.card h3 {
-  margin-bottom: 5px;
+input,select {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:10px;
+  background:#171224;
+  color:white;
+  border:1px solid var(--border);
+  font-size:15px;
 }
-
-.section {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  margin-top: 18px;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid #ccd3df;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
+button {cursor:pointer}
 .action {
-  width: 100%;
-  padding: 13px;
-  background: #263f62;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-top: 8px;
+  background:var(--purple);
+  color:#160d24;
+  border:0;
+  border-radius:10px;
+  padding:13px 17px;
+  font-weight:bold;
 }
-
+.action.full {width:100%}
+.lesson {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin:10px 0;
+  background:#211a30;
+}
+.word {
+  color:var(--light);
+  font-size:20px;
+  font-weight:bold;
+}
 .result {
-  background: #eaf0f8;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 12px;
-  min-height: 45px;
+  padding:13px;
+  margin-top:12px;
+  background:var(--panel2);
+  border-radius:10px;
+  line-height:1.8;
 }
-
+.option {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  text-align:right;
+  background:#251d38;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:10px;
+}
+.option:focus {border-color:var(--purple)}
+.stat {
+  text-align:center;
+  background:var(--panel2);
+  border-radius:12px;
+  padding:15px 5px;
+}
+.stat strong {
+  display:block;
+  color:var(--light);
+  font-size:23px;
+}
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #65738a;
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:25px;
 }
-
-[hidden] {
-  display: none !important;
-}
-
-@media(max-width:420px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+@media(min-width:600px) {
+  .grid {grid-template-columns:repeat(4,1fr)}
+  .hero h1 {font-size:36px}
 }
 </style>
 </head>
@@ -150,187 +196,421 @@ footer {
 <body>
 
 <header>
-  <h1>LISAN</h1>
-  <p>Learn the language of books and the language of life.</p>
-  <p>تعلّم لغة الكتب ولغة الحياة</p>
+  <div class="top">
+    <div class="logo">LISAN.</div>
+    <div class="tag">LANGUAGE LEARNING</div>
+  </div>
+  <div class="hero">
+    <p class="highlight">LEARN • EXPLORE • COMMUNICATE</p>
+    <h1>لغة جديدة، <span class="highlight">عالم جديد.</span></h1>
+    <p>تعلم لغة الكتب ولغة الحياة. اكتشف الكلمات، أتقن القواعد، وطوّر مهاراتك كل يوم.</p>
+  </div>
 </header>
 
 <nav>
-  <button onclick="showPage('home')">الرئيسية</button>
-  <button onclick="showPage('english')">الإنجليزية</button>
-  <button onclick="showPage('arabic')">العربية</button>
-  <button onclick="showPage('slang')">لغة الإنترنت</button>
-  <button onclick="showPage('quiz')">الاختبارات</button>
+  <button class="active" onclick="openPage('home',this)">الرئيسية</button>
+  <button onclick="openPage('english',this)">English</button>
+  <button onclick="openPage('arabic',this)">العربية</button>
+  <button onclick="openPage('slang',this)">Slang</button>
+  <button onclick="openPage('dictionary',this)">الترجمة</button>
+  <button onclick="openPage('quiz',this)">الاختبارات</button>
+  <button onclick="openPage('profile',this)">تقدمي</button>
 </nav>
 
 <main>
 
-<section id="home">
-  <div class="welcome">
-    <h2>مرحباً بك في LISAN!</h2>
-    <p>مساحتك لاكتشاف اللغات والكلمات والتعبيرات الجديدة.</p>
-    <p>Learn something new every day.</p>
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="panel">
+    <p class="highlight">WELCOME TO LISAN</p>
+    <h2>ابدأ رحلتك اللغوية!</h2>
+    <p class="muted">اختر اللغة التي تريد تعلمها، وتقدم خطوة بخطوة.</p>
+    <button class="action" onclick="openPage('english')">ابدأ التعلم ←</button>
   </div>
 
-  <h2>ماذا تريد أن تتعلم؟</h2>
-
+  <h2>اكتشف أقسام LISAN</h2>
   <div class="grid">
-    <div class="card" onclick="showPage('english')">
-      <span>🇬🇧</span>
+    <div class="card" onclick="openPage('english')">
+      <div class="emoji">🇬🇧</div>
       <h3>English</h3>
-      <p>الكلمات والقواعد والمحادثة</p>
+      <p>Vocabulary, Grammar, Reading</p>
     </div>
-
-    <div class="card" onclick="showPage('arabic')">
-      <span>📚</span>
+    <div class="card" onclick="openPage('arabic')">
+      <div class="emoji">📚</div>
       <h3>العربية الفصحى</h3>
-      <p>المفردات والقواعد والتعبير</p>
+      <p>النحو والمفردات والتعبير</p>
     </div>
-
-    <div class="card" onclick="showPage('slang')">
-      <span>💬</span>
+    <div class="card" onclick="openPage('slang')">
+      <div class="emoji">💬</div>
       <h3>Internet Slang</h3>
-      <p>لغة الإنترنت واختصارات الشباب</p>
+      <p>اختصارات وتعبيرات الإنترنت</p>
     </div>
-
-    <div class="card" onclick="showPage('quiz')">
-      <span>🧠</span>
-      <h3>الاختبارات</h3>
+    <div class="card" onclick="openPage('quiz')">
+      <div class="emoji">🧠</div>
+      <h3>Quizzes</h3>
       <p>اختبر معلوماتك</p>
     </div>
   </div>
 
-  <div class="section">
-    <h2>✨ فكرة LISAN</h2>
-    <p>تعلم اللغات لا يقتصر على الكتب، بل يشمل أيضاً لغة الحياة اليومية والتواصل عبر الإنترنت.</p>
+  <div class="panel" style="margin-top:17px">
+    <h3>✨ كلمة اليوم</h3>
+    <div class="word">Curiosity</div>
+    <p>الفضول: الرغبة في اكتشاف المعرفة والأشياء الجديدة.</p>
   </div>
 </section>
 
-<section id="english" hidden>
-  <div class="section">
-    <h2>🇬🇧 تعلم الإنجليزية</h2>
-    <p>كلمات أساسية مع ترجمتها:</p>
-    <p><b>Hello</b> = مرحباً</p>
-    <p><b>Beautiful</b> = جميل</p>
-    <p><b>Knowledge</b> = المعرفة</p>
-    <p><b>Improve</b> = يطوّر / يحسّن</p>
-    <p><b>Curious</b> = فضولي</p>
+<!-- ENGLISH -->
+<section id="english" class="page">
+  <div class="panel">
+    <h2>🇬🇧 English Learning</h2>
+    <p class="muted">ابدأ ببناء مفرداتك الإنجليزية.</p>
   </div>
-</section>
-
-<section id="arabic" hidden>
-  <div class="section">
-    <h2>📚 العربية الفصحى</h2>
-    <p><b>يستكشف:</b> يبحث ويتعرف على شيء جديد.</p>
-    <p><b>دهشة:</b> شعور بالمفاجأة.</p>
-    <p><b>يتأمل:</b> يفكر بعمق.</p>
-    <p><b>غامض:</b> غير واضح.</p>
-    <p><b>فصيح:</b> سليم وواضح التعبير.</p>
+  <div class="panel">
+    <h3>Vocabulary – المفردات</h3>
+    <div class="lesson">
+      <div class="word">Knowledge</div>
+      <p>المعرفة</p>
+      <small class="muted">Knowledge is power.</small>
+    </div>
+    <div class="lesson">
+      <div class="word">Improve</div>
+      <p>يطوّر / يحسّن</p>
+      <small class="muted">I want to improve my English.</small>
+    </div>
+    <div class="lesson">
+      <div class="word">Achieve</div>
+      <p>يحقق / ينجز</p>
+      <small class="muted">You can achieve your goals.</small>
+    </div>
+    <div class="lesson">
+      <div class="word">Curious</div>
+      <p>فضولي</p>
+      <small class="muted">She is curious about history.</small>
+    </div>
+    <div class="lesson">
+      <div class="word">Although</div>
+      <p>على الرغم من</p>
+      <small class="muted">Although it was difficult, I tried.</small>
+    </div>
   </div>
-</section>
-
-<section id="slang" hidden>
-  <div class="section">
-    <h2>💬 لغة الإنترنت</h2>
-    <p><b>LOL:</b> أضحك بصوت عالٍ.</p>
-    <p><b>BRB:</b> سأعود بعد قليل.</p>
-    <p><b>BTW:</b> بالمناسبة.</p>
-    <p><b>IDK:</b> لا أعرف.</p>
-    <p><b>OMG:</b> يا إلهي!</p>
-  </div>
-</section>
-
-<section id="quiz" hidden>
-  <div class="section">
-    <h2>🧠 اختبر نفسك</h2>
-    <p>ما معنى كلمة Knowledge؟</p>
-
-    <select id="answer">
-      <option value="">اختر إجابتك</option>
-      <option value="wrong">الجمال</option>
-      <option value="correct">المعرفة</option>
-      <option value="wrong2">الفضول</option>
-    </select>
-
-    <button class="action" onclick="checkAnswer()">
-      تحقق من الإجابة
-    </button>
-
-    <div class="result" id="feedback">
-      ستظهر النتيجة هنا.
+  <div class="panel">
+    <h3>Grammar – القواعد</h3>
+    <div class="lesson">
+      <div class="word">Present Simple</div>
+      <p>نستخدم المضارع البسيط للعادات والحقائق.</p>
+      <p>I study English every day.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">Past Simple</div>
+      <p>نستخدم الماضي البسيط للأحداث الماضية.</p>
+      <p>I studied yesterday.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">Future Simple</div>
+      <p>نستخدمه للحديث عن المستقبل.</p>
+      <p>I will learn tomorrow.</p>
     </div>
   </div>
 </section>
 
-<div class="section">
-  <h2>🔎 قاموس LISAN</h2>
-  <p>ابحث عن كلمة في القاموس التجريبي:</p>
-
-  <input id="word" placeholder="اكتب كلمة مثل Hello">
-
-  <button class="action" onclick="translateWord()">
-    ابحث عن المعنى
-  </button>
-
-  <div class="result" id="translation">
-    ستظهر الترجمة هنا.
+<!-- ARABIC -->
+<section id="arabic" class="page">
+  <div class="panel">
+    <h2>📚 العربية الفصحى</h2>
+    <p class="muted">اكتشف جمال اللغة العربية وأسرارها.</p>
   </div>
-</div>
+  <div class="panel">
+    <h3>المفردات</h3>
+    <div class="lesson">
+      <div class="word">استكشاف</div>
+      <p>البحث والتعرف على شيء مجهول أو جديد.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">التأمل</div>
+      <p>التفكير العميق في أمر ما.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">الدهشة</div>
+      <p>الشعور بالمفاجأة والاستغراب.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">الغموض</div>
+      <p>عدم الوضوح أو صعوبة الفهم.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>قواعد نحوية</h3>
+    <div class="lesson">
+      <div class="word">الاسم</div>
+      <p>كلمة تدل على إنسان أو حيوان أو شيء أو معنى.</p>
+      <p>مثال: كتاب، طالب، شجاعة.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">الفعل</div>
+      <p>كلمة تدل على حدث مرتبط بزمن.</p>
+      <p>مثال: كتب، يكتب، اكتب.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">الحرف</div>
+      <p>كلمة يظهر معناها مع غيرها.</p>
+      <p>مثال: من، إلى، في.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLANG -->
+<section id="slang" class="page">
+  <div class="panel">
+    <h2>💬 Internet Slang</h2>
+    <p class="muted">افهم لغة المحادثات والألعاب والشبكات الاجتماعية.</p>
+  </div>
+  <div class="panel">
+    <div class="lesson">
+      <div class="word">LOL</div>
+      <p>Laughing Out Loud – أضحك بصوت عالٍ.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">BRB</div>
+      <p>Be Right Back – سأعود حالاً.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">BTW</div>
+      <p>By The Way – بالمناسبة.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">IDK</div>
+      <p>I Don't Know – لا أعرف.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">TBH</div>
+      <p>To Be Honest – بصراحة.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">IMO</div>
+      <p>In My Opinion – في رأيي.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">POV</div>
+      <p>Point Of View – وجهة نظر.</p>
+    </div>
+    <div class="lesson">
+      <div class="word">NGL</div>
+      <p>Not Gonna Lie – لن أكذب / بصراحة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DICTIONARY -->
+<section id="dictionary" class="page">
+  <div class="panel">
+    <h2>🌐 قاموس LISAN</h2>
+    <p class="muted">ابحث عن كلمة بالإنجليزية أو العربية.</p>
+    <input id="searchWord" placeholder="اكتب كلمة...">
+    <button class="action full" onclick="translateWord()">ابحث عن الترجمة</button>
+    <div class="result" id="translationResult">ستظهر النتيجة هنا.</div>
+    <p class="muted" style="font-size:12px">هذا قاموس تجريبي محلي، وليس مترجماً شاملاً بعد.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <div class="panel">
+    <h2>🧠 اختبر معلوماتك</h2>
+    <p class="muted">اختر الإجابة الصحيحة.</p>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <div class="result" id="quizResult">ابدأ الاختبار باختيار إجابة.</div>
+    <button class="action full" onclick="nextQuestion()">السؤال التالي</button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <div class="panel">
+    <h2>⭐ رحلتك في LISAN</h2>
+    <p class="muted">تابع تقدمك في التعلم على هذا الجهاز.</p>
+    <div class="grid">
+      <div class="stat">
+        <strong id="points">0</strong>
+        <small>النقاط</small>
+      </div>
+      <div class="stat">
+        <strong id="completed">0</strong>
+        <small>الإجابات الصحيحة</small>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>كيف تحصل على النقاط؟</h3>
+    <p>أجب عن أسئلة الاختبارات بشكل صحيح لتحصل على نقطة.</p>
+    <p class="muted">سيتم حفظ تقدمك محلياً في متصفحك.</p>
+    <button class="action" onclick="resetProgress()">إعادة ضبط التقدم</button>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <b>LISAN</b>
-  <p>Learn. Explore. Communicate.</p>
-  <p>© 2026 LISAN</p>
+  <div class="logo">LISAN.</div>
+  <p>Learn the language of books and the language of life.</p>
+  <p>تعلم • اكتشف • تواصل</p>
+  <small>© 2026 LISAN. All rights reserved.</small>
 </footer>
 
 <script>
-function showPage(page) {
-  document.querySelectorAll('main > section').forEach(
-    section => section.hidden = true
+function openPage(id,button) {
+  document.querySelectorAll('.page').forEach(
+    p => p.classList.remove('active')
   );
-  document.getElementById(page).hidden = false;
-  window.scrollTo(0, 0);
-}
+  document.getElementById(id).classList.add('active');
 
-function checkAnswer() {
-  const answer = document.getElementById('answer').value;
-  const feedback = document.getElementById('feedback');
+  document.querySelectorAll('nav button').forEach(
+    b => b.classList.remove('active')
+  );
 
-  if (answer === 'correct') {
-    feedback.textContent = 'أحسنت! إجابة صحيحة 🎉';
-  } else if (answer === '') {
-    feedback.textContent = 'اختر إجابة أولاً.';
-  } else {
-    feedback.textContent = 'ليست الإجابة الصحيحة، حاول مجدداً.';
+  if(button) button.classList.add('active');
+  else {
+    document.querySelectorAll('nav button').forEach(b=>{
+      if(b.getAttribute('onclick').includes(id))
+        b.classList.add('active');
+    });
   }
+
+  window.scrollTo(0,0);
+  updateStats();
 }
 
 const dictionary = {
-  hello: 'مرحباً',
-  beautiful: 'جميل',
-  knowledge: 'المعرفة',
-  book: 'كتاب',
-  love: 'المحبة',
-  improve: 'يحسّن',
-  curious: 'فضولي',
-  مرحبا: 'Hello',
-  كتاب: 'Book',
-  معرفة: 'Knowledge',
-  جميل: 'Beautiful'
+  hello:"مرحباً",
+  book:"كتاب",
+  knowledge:"المعرفة",
+  beautiful:"جميل",
+  curious:"فضولي",
+  improve:"يحسن",
+  achieve:"يحقق",
+  love:"المحبة",
+  freedom:"الحرية",
+  history:"التاريخ",
+  learn:"يتعلم",
+  success:"النجاح",
+  مرحبا:"Hello",
+  كتاب:"Book",
+  معرفة:"Knowledge",
+  جميل:"Beautiful",
+  حرية:"Freedom",
+  تاريخ:"History",
+  نجاح:"Success"
 };
 
 function translateWord() {
-  const word = document.getElementById('word')
+  const word = document.getElementById('searchWord')
     .value.trim().toLowerCase();
 
   const result = dictionary[word];
 
-  document.getElementById('translation').textContent =
-    result ? result : 'لم نجد الكلمة في قاموسنا التجريبي.';
+  document.getElementById('translationResult').textContent =
+    result ? result : "لم نجد الكلمة في قاموس LISAN التجريبي.";
 }
+
+const questions = [
+  {
+    q:"What does Knowledge mean?",
+    a:["الجمال","المعرفة","الحرية"],
+    c:1
+  },
+  {
+    q:"ما معنى كلمة Freedom؟",
+    a:["الحرية","التاريخ","الكتاب"],
+    c:0
+  },
+  {
+    q:"What does IDK mean?",
+    a:["I Do Know","I Don't Know","I Don't Care"],
+    c:1
+  },
+  {
+    q:"ما نوع كلمة يكتب؟",
+    a:["اسم","حرف","فعل"],
+    c:2
+  },
+  {
+    q:"What does Improve mean?",
+    a:["ينسى","يحسن","يكتشف"],
+    c:1
+  }
+];
+
+let currentQuestion = 0;
+let answered = false;
+
+let points = Number(localStorage.getItem('lisanPoints')) || 0;
+let completed = Number(localStorage.getItem('lisanCompleted')) || 0;
+
+function showQuestion() {
+  answered = false;
+  const q = questions[currentQuestion];
+
+  document.getElementById('question').innerHTML =
+    "<h3>"+q.q+"</h3>";
+
+  const area = document.getElementById('answers');
+  area.innerHTML = "";
+
+  q.a.forEach((answer,index)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = answer;
+    btn.onclick = ()=>checkQuestion(index);
+    area.appendChild(btn);
+  });
+
+  document.getElementById('quizResult').textContent =
+    "اختر إجابتك.";
+}
+
+function checkQuestion(index) {
+  if(answered) return;
+  answered = true;
+
+  if(index === questions[currentQuestion].c) {
+    points++;
+    completed++;
+    localStorage.setItem('lisanPoints',points);
+    localStorage.setItem('lisanCompleted',completed);
+    document.getElementById('quizResult').textContent =
+      "إجابة صحيحة! أحسنت 🎉 حصلت على نقطة.";
+  } else {
+    document.getElementById('quizResult').textContent =
+      "إجابة غير صحيحة. حاول الاستفادة من الدرس ثم أعد المحاولة.";
+  }
+
+  updateStats();
+}
+
+function nextQuestion() {
+  currentQuestion = (currentQuestion + 1) % questions.length;
+  showQuestion();
+}
+
+function updateStats() {
+  document.getElementById('points').textContent = points;
+  document.getElementById('completed').textContent = completed;
+}
+
+function resetProgress() {
+  if(!confirm("هل تريد إعادة ضبط تقدمك؟")) return;
+
+  points = 0;
+  completed = 0;
+  localStorage.removeItem('lisanPoints');
+  localStorage.removeItem('lisanCompleted');
+  updateStats();
+}
+
+showQuestion();
+updateStats();
 </script>
 
 </body>
 </html>
+
